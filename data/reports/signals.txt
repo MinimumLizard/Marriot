@@ -1,15 +1,15 @@
-MARRIOT -- signals as of 2026-12-19 16:00 UTC (risk 0.50% of account per sleeve)
+MARRIOT -- signals as of 2026-12-19 22:00 UTC (risk 0.50% of account per sleeve)
 
-BTCUSDT  47,248.03  (+4.2% 24h, -1.7% 7d)  vol30d 85%  funding +0.55bp/8h (+6.1%/yr, estimate)
+BTCUSDT  47,217.00  (+2.6% 24h, -1.6% 7d)  vol30d 85%  funding +0.55bp/8h (+6.1%/yr, estimate)
   BOOK: SHORT (1/3 agree)  net exposure -0.03x of account
-   - 4h EMA trend (40/60)            FLAT    | stopped out of SHORT 10 Oct; waits for a fresh signal (no re-entry in the same trend). bearish: EMA40 46,045 < EMA60 46,678 (-1.4%); flips on the cross -- price holding above ~46,678 for a few days closes the gap
+   - 4h EMA trend (40/60)            FLAT    | stopped out of SHORT 10 Oct; waits for a fresh signal (no re-entry in the same trend). bearish: EMA40 46,088 < EMA60 46,686 (-1.3%); flips on the cross -- price holding above ~46,686 for a few days closes the gap
    - 4h Donchian breakout (120/20)   FLAT    | 4h close above 61,479 = LONG, below 40,797 = SHORT (20-day channel)
-   - Daily momentum vote (7-56d)     SHORT  since 2026-10-23T00:00 @ 81,368.32  stop 59,472.03 (25.9% away)  P&L +41.9% (+5.2R)
+   - Daily momentum vote (7-56d)     SHORT  since 2026-10-23T00:00 @ 81,368.32  stop 59,472.03 (26.0% away)  P&L +42.0% (+5.2R)
                                              | 1/4 lookbacks up; reference closes 7d 46,941, 14d 45,474, 28d 58,915, 56d 81,160
 
-ETHUSDT  1,563.56  (+4.5% 24h, +6.3% 7d)  vol30d 80%  funding +0.80bp/8h (+8.8%/yr, estimate)
+ETHUSDT  1,561.58  (+2.2% 24h, +6.5% 7d)  vol30d 80%  funding +0.80bp/8h (+8.8%/yr, estimate)
   BOOK: FLAT (0/3 agree)  net exposure +0.00x of account
-   - 4h EMA trend (40/60)            FLAT    | stopped out of SHORT 11 Oct; waits for a fresh signal (no re-entry in the same trend). bearish: EMA40 1,462 < EMA60 1,463 (-0.1%); flips on the cross -- price holding above ~1,463 for a few days closes the gap
+   - 4h EMA trend (40/60)            FLAT    | stopped out of SHORT 11 Oct; waits for a fresh signal (no re-entry in the same trend). bearish: EMA40 1,466 < EMA60 1,466 (-0.0%); flips on the cross -- price holding above ~1,466 for a few days closes the gap
    - 4h Donchian breakout (120/20)   FLAT    | 4h close above 1,726 = LONG, below 1,243 = SHORT (20-day channel)
    - Daily momentum vote (7-56d)     FLAT    | 2/4 lookbacks up; reference closes 7d 1,449, 14d 1,414, 28d 1,622, 56d 2,387
 
