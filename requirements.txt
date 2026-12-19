@@ -1,0 +1,6 @@
+# Pinned to the versions the system was built and backtested with.
+#   pip install -r requirements.txt
+requests==2.34.2   # HTTP for the Binance public archive + live tail
+numpy==2.5.3       # indicator and engine maths
+pandas==3.0.5      # resampling, alignment, reports
+pytest==9.1.1      # offline tests (synthetic data, no network)

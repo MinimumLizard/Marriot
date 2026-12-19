@@ -1,0 +1,98 @@
+# Keeps the signals and the dashboard current without anyone running anything.
+#
+# Every 4 hours, just after each 4h candle closes, this pulls new candles and
+# funding from Binance's public archive, re-runs the book's backtest to the
+# latest bar (the live state IS the last bar of the backtest), rebuilds the
+# dashboard and deploys it to GitHub Pages. The plain-text readout
+# data/reports/signals.txt is committed only when it changed, so the repo
+# carries a history of every signal without a database in git.
+#
+# One-time setup: Settings -> Pages -> Build and deployment -> Source:
+# "GitHub Actions". Run by hand: Actions tab -> "Signals update" -> Run workflow.
+
+name: Signals update
+
+on:
+  schedule:
+    # 4h candles close at 00/04/08/12/16/20 UTC. GitHub starts scheduled runs
+    # late (often 10-60 min), which is fine for a 4h-to-daily swing system;
+    # the check step fails loudly if data is older than 6 hours.
+    - cron: "7 */4 * * *"
+  workflow_dispatch:
+    inputs:
+      resweep:
+        description: "Re-run the full parameter sweep (research only; does not change the book)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: signals-update
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+          cache: pip
+
+      - run: pip install -r requirements.txt
+
+      # The database is rebuilt from immutable archive files; caching both
+      # makes a normal run a few small downloads instead of a 2020->now backfill.
+      - name: Restore data cache
+        uses: actions/cache@v6
+        with:
+          path: |
+            data/raw
+            data/marriot.sqlite
+          key: data-${{ github.run_id }}
+          restore-keys: data-
+
+      - name: Fetch new candles and funding
+        run: python -m pipeline.update --check
+
+      - name: Tests
+        run: python -m pytest -q
+
+      - name: Parameter sweep (on demand only)
+        if: ${{ inputs.resweep }}
+        run: python -m research.sweep
+
+      - name: Book backtest, risk dial, stats
+        run: python -m research.portfolio
+
+      - name: Today's signals
+        run: python -m signals.live | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - name: Build dashboard
+        run: python -m dashboard.build
+
+      - name: Commit the signals readout if it changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/reports/signals.txt data/reports/signals.json
+          if [ "${{ inputs.resweep }}" = "true" ]; then git add data/reports/research.json data/reports/sweep.csv; fi
+          git diff --cached --quiet && echo "signals unchanged" && exit 0
+          git commit -m "Signals $(date -u +%Y-%m-%dT%H:%MZ)"
+          git push
+
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: docs
+
+      - id: deploy
+        uses: actions/deploy-pages@v5
