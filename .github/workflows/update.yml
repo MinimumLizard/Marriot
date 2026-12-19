@@ -90,11 +90,11 @@ jobs:
         # step turns the run red instead, so it is still noticed.
         continue-on-error: true
         # Compares against signals.json as last committed. Channels are optional:
-        # GitHub issue (always on), ntfy (repo variable NTFY_TOPIC), Telegram
+        # GitHub issue (always on), ntfy (repo secret NTFY_TOPIC), Telegram
         # (secrets TELEGRAM_BOT_TOKEN + TELEGRAM_CHAT_ID). See README.
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          NTFY_TOPIC: ${{ vars.NTFY_TOPIC }}
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: |

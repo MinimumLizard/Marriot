@@ -17,7 +17,7 @@ Delivery (each optional except the log; configure in the repo's settings):
   * GitHub issue comment            when GITHUB_TOKEN + GITHUB_REPOSITORY are set
                                     (the Action provides both); GitHub then
                                     notifies you by email / mobile app
-  * ntfy.sh push                    repo variable NTFY_TOPIC (no account needed)
+  * ntfy.sh push                    repo SECRET NTFY_TOPIC (no account needed)
   * Telegram                        secrets TELEGRAM_BOT_TOKEN + TELEGRAM_CHAT_ID
 """
 
@@ -155,16 +155,42 @@ def _github(text):
     return f"issue #{number}"
 
 
+def ntfy_title(events):
+    """Lock-screen headline: what to do, per coin, most urgent first."""
+    if not events:
+        return "Marriot test alert"
+    order = {"FLIP": 0, "ENTER": 1, "EXIT": 2, "STOP": 3}
+    words = {"FLIP": "FLIP to", "ENTER": "ENTER", "EXIT": "EXIT", "STOP": "move stop"}
+    parts = []
+    for e in sorted(events, key=lambda e: order[e["kind"]]):
+        part = f"{e['symbol'].replace('USDT', '')} {words[e['kind']]}"
+        part += f" {e['side']}" if e["kind"] != "STOP" else ""
+        if part not in parts:
+            parts.append(part)
+    return " · ".join(parts[:3]) + (f" +{len(parts) - 3}" if len(parts) > 3 else "")
+
+
 def _ntfy(text, events):
-    topic = os.environ.get("NTFY_TOPIC")
+    """Push via ntfy.sh. NTFY_TOPIC must be secret: whoever knows it can read it.
+
+    Priority: high (phone buzzes) for anything that needs an order placed or
+    closed; low (silent) for stop moves; default for the test message. The
+    notification opens the dashboard when tapped.
+    """
+    topic = os.environ.get("NTFY_TOPIC", "").strip()
     if not topic:
         return "skipped (no NTFY_TOPIC)"
-    urgent = any(e["kind"] in ("ENTER", "EXIT", "FLIP") for e in events)
-    r = requests.post(f"https://ntfy.sh/{topic}", data=text.encode(), timeout=20,
-                      headers={"Title": "Marriot signal", "Priority": "high" if urgent else "default",
-                               "Tags": "chart_with_upwards_trend"})
+    kinds = {e["kind"] for e in events}
+    priority = "high" if kinds & {"ENTER", "EXIT", "FLIP"} else "low" if kinds else "default"
+    headers = {"Title": ntfy_title(events), "Priority": priority, "Tags": "chart_with_upwards_trend"}
+    repo = os.environ.get("GITHUB_REPOSITORY")
+    if repo and "/" in repo:
+        owner, name = repo.split("/", 1)
+        headers["Click"] = f"https://{owner.lower()}.github.io/{name}/"
+    server = os.environ.get("NTFY_SERVER", "https://ntfy.sh").rstrip("/")
+    r = requests.post(f"{server}/{topic}", data=text.encode(), timeout=20, headers=headers)
     r.raise_for_status()
-    return "ntfy sent"
+    return f"ntfy sent ({priority} priority)"     # never print the topic: the logs are public
 
 
 def _telegram(text):

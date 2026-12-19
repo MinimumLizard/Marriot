@@ -109,10 +109,12 @@ Channels (the log and the GitHub issue need no setup):
 * **GitHub issue** — comments on an open issue labelled `signal-alerts`, which
   the first alert creates and @-mentions the repository owner on, so GitHub
   notifies you by email and in the GitHub mobile app.
-* **ntfy** (phone push, no account) — install the ntfy app, subscribe to a
-  long random topic name, and add it as a repository *variable* `NTFY_TOPIC`
-  (Settings → Secrets and variables → Actions → Variables). Anyone who knows
-  the topic name can read it, so make it unguessable.
+* **ntfy** (phone push, no account) — install the ntfy app (iOS / Android),
+  subscribe to your topic, and save the same topic as a repository **secret**
+  `NTFY_TOPIC` (Settings → Secrets and variables → Actions → New repository
+  secret). Make the topic long and random and keep it out of the repo: anyone
+  who knows it can read the alerts. Entries, exits and flips arrive at high
+  priority; stop moves arrive silently; tapping one opens the dashboard.
 * **Telegram** — create a bot with @BotFather, message it once, then add the
   *secrets* `TELEGRAM_BOT_TOKEN` and `TELEGRAM_CHAT_ID`.
 * `data/reports/events.jsonl` — the full alert history; the dashboard lists the latest.

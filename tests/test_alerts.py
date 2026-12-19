@@ -46,3 +46,10 @@ def test_flip_and_small_vs_large_stop_moves():
 
 def test_unchanged_flat_is_silent():
     assert alerts.diff(state({"trend": sleeve("FLAT")}), state({"trend": sleeve("FLAT")})) == []
+
+
+def test_ntfy_headline_is_glanceable():
+    ev = [{"kind": "STOP", "symbol": "BTCUSDT", "side": "SHORT"},
+          {"kind": "ENTER", "symbol": "ETHUSDT", "side": "LONG"}]
+    assert alerts.ntfy_title(ev) == "ETH ENTER LONG · BTC move stop"
+    assert alerts.ntfy_title([]) == "Marriot test alert"
