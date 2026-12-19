@@ -39,6 +39,8 @@ def _klines_frame(rows) -> pd.DataFrame:
 def fetch_recent_klines(symbol: str, since_ms: int, now_ms: int | None = None):
     """Closed hourly candles from `since_ms`, and which source served them."""
     now_ms = now_ms or int(time.time() * 1000)
+    if since_ms >= now_ms - HOUR_MS:
+        return pd.DataFrame(), "nothing due yet"
     sources = [("fapi", f"{config.FAPI}/fapi/v1/klines"),
                ("spot", f"{config.SPOT_MIRROR}/api/v3/klines")]
     errors = []
