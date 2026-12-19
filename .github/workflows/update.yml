@@ -24,9 +24,14 @@ on:
         description: "Re-run the full parameter sweep (research only; does not change the book)"
         type: boolean
         default: false
+      test_alert:
+        description: "Also send a test alert to every configured channel"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
+  issues: write          # alerts are posted as comments on one "signal alerts" issue
   pages: write
   id-token: write
 
@@ -75,7 +80,27 @@ jobs:
         run: python -m research.portfolio
 
       - name: Today's signals
-        run: python -m signals.live | tee -a "$GITHUB_STEP_SUMMARY"
+        run: |
+          set -o pipefail
+          python -m signals.live | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - name: Alerts (entries, exits, flips, stop moves since the last run)
+        id: alerts
+        # A failed channel must not stop the dashboard deploying; the last
+        # step turns the run red instead, so it is still noticed.
+        continue-on-error: true
+        # Compares against signals.json as last committed. Channels are optional:
+        # GitHub issue (always on), ntfy (repo variable NTFY_TOPIC), Telegram
+        # (secrets TELEGRAM_BOT_TOKEN + TELEGRAM_CHAT_ID). See README.
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          NTFY_TOPIC: ${{ vars.NTFY_TOPIC }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          set -o pipefail
+          python -m signals.alerts | tee -a "$GITHUB_STEP_SUMMARY"
+          if [ "${{ inputs.test_alert }}" = "true" ]; then python -m signals.alerts --test; fi
 
       - name: Build dashboard
         run: python -m dashboard.build
@@ -84,7 +109,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/reports/signals.txt data/reports/signals.json
+          git add data/reports/signals.txt data/reports/signals.json data/reports/events.jsonl 2>/dev/null || git add data/reports/signals.txt data/reports/signals.json
           if [ "${{ inputs.resweep }}" = "true" ]; then git add data/reports/research.json data/reports/sweep.csv; fi
           git diff --cached --quiet && echo "signals unchanged" && exit 0
           git commit -m "Signals $(date -u +%Y-%m-%dT%H:%MZ)"
@@ -96,3 +121,9 @@ jobs:
 
       - id: deploy
         uses: actions/deploy-pages@v5
+
+      - name: Fail the run if an alert channel failed
+        if: steps.alerts.outcome == 'failure'
+        run: |
+          echo "An alert channel failed; see the Alerts step log."
+          exit 1

@@ -69,6 +69,9 @@ class Config:
     # None: after a stop-out, wait for the target to change (re-arm).
     # k:    re-enter the same side after k hours if the target still says so.
     reentry_cooldown: int | None = None
+    # Hours between the signal bar's close and the fill. 0 = the next open
+    # (the research default). Stops already on the exchange are not delayed.
+    delay: int = 0
 
 
 @dataclass
@@ -116,6 +119,7 @@ def run(bars: pd.DataFrame, signals: pd.DataFrame, funding: pd.Series | None,
     pending = 0                        # side to hold from the next open
     pending_stop_dist = np.nan
     pending_size = 1.0
+    pending_at = 0                     # first bar index the pending order may fill
     blocked = 0                        # side blocked after a stop-out until re-armed
     blocked_at = 0                     # bar index of that stop-out
     trade = None
@@ -149,7 +153,7 @@ def run(bars: pd.DataFrame, signals: pd.DataFrame, funding: pd.Series | None,
 
         # 2) execute the order decided at the previous close
         side = int(np.sign(qty))
-        if pending != side:
+        if pending != side and i >= pending_at:
             if side != 0:
                 px = o[i] * (1 - slip * side)
                 close_position(px, idx[i], "signal")
@@ -214,6 +218,8 @@ def run(bars: pd.DataFrame, signals: pd.DataFrame, funding: pd.Series | None,
         desired = 0 if (t == blocked and t != 0) else t
         side = int(np.sign(qty))
         if desired != side:
+            if pending != desired:     # a new decision starts the delay clock
+                pending_at = i + 1 + cfg.delay
             pending = desired
             pending_stop_dist = stop_dist[i]
             pending_size = size[i]

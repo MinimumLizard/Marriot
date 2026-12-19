@@ -48,11 +48,17 @@ background:var(--plane);color:var(--ink);width:120px}
 .note{color:var(--ink-2);font-size:12.5px}
 details summary{cursor:pointer;color:var(--ink-2)}
 .warn{border-left:3px solid var(--warning);padding-left:10px}
+#stale{display:none;border:1.5px solid var(--warning);background:var(--surface);border-radius:10px;
+padding:10px 14px;margin:0 0 12px;font-weight:600}
+.ev{font:12.5px/1.45 ui-monospace,SFMono-Regular,Menlo,monospace;white-space:pre-wrap;margin:0;
+padding:8px 0;border-bottom:1px solid var(--border);color:var(--ink-2)}
 </style></head><body><main>
 <h1>Marriot — BTC/ETH leveraged swing book</h1>
 <p class="sub">Signals as of <b>Sat 19 Dec 2026, 11:00 UTC</b> · Binance USD-M perps · three trend strategies × two coins,
 long and short · every number below is a backtest of these exact rules after fees, slippage and real funding.</p>
 
+<div id="stale" data-asof="2026-12-19T11:00:00+00:00">⚠ These signals are <span></span> hours old: the scheduled
+update has not run or has failed. Check the repository's Actions tab before trading on them.</div>
 <div class="grid2"><div class="card coin">
 <h3><span>BTC perp</span><span class="meta">1/3 strategies agree</span></h3>
 <div class="price">47,169</div>
@@ -103,6 +109,12 @@ losses (volatility drag) start eating the gains: on the unseen period, 2% risk m
 nearly doubling the drawdown. "Bad-year DD" is the 1-in-20 worst peak-to-trough drop over a 12-month stretch,
 from 2,000 bootstrapped years. Size for that number, not for the CAGR.</p></div>
 
+<h2>Acting late: what it costs</h2><div class="card"><table><tr><th>act this late</th><th>Sharpe 2020–</th><th>CAGR 2020–</th><th>max DD 2020–</th><th>Sharpe 2024–</th><th>CAGR 2024–</th></tr><tr class="hl"><td>next open (as backtested)</td><td>1.15</td><td>19.6%</td><td>-15.4%</td><td>0.90</td><td>14.0%</td></tr><tr><td>+1 hours</td><td>1.09</td><td>17.9%</td><td>-14.3%</td><td>0.80</td><td>11.9%</td></tr><tr><td>+2 hours</td><td>1.10</td><td>18.0%</td><td>-14.9%</td><td>0.85</td><td>12.7%</td></tr><tr><td>+4 hours</td><td>1.17</td><td>19.1%</td><td>-14.0%</td><td>0.99</td><td>15.0%</td></tr><tr><td>+8 hours</td><td>1.07</td><td>16.0%</td><td>-14.5%</td><td>0.92</td><td>12.4%</td></tr><tr><td>+12 hours</td><td>1.12</td><td>17.0%</td><td>-14.6%</td><td>0.90</td><td>12.2%</td></tr><tr><td>+24 hours</td><td>0.98</td><td>14.0%</td><td>-14.8%</td><td>0.78</td><td>10.1%</td></tr></table>
+<p class="note">The backtest fills at the open right after a signal. Here every entry and exit is instead
+filled hours later (stops already on the exchange still fire on time). The result barely moves: the edge
+comes from catching multi-day trends, not from split-second timing, so acting when you see the alert,
+even half a day late, is fine. Do keep the stop orders live on the exchange.</p></div>
+
 <h2>Year by year</h2><div class="card"><table><tr><th>year</th><th>book</th><th>BTC hold</th><th>ETH hold</th></tr><tr><td>2020</td><td><b>+33.6%</b></td><td>+302.2%</td><td>+464.4%</td></tr><tr><td>2021</td><td><b>+8.0%</b></td><td>+59.6%</td><td>+398.7%</td></tr><tr><td>2022</td><td><b>+12.3%</b></td><td>-64.2%</td><td>-67.5%</td></tr><tr><td>2023</td><td><b>+45.7%</b></td><td>+155.9%</td><td>+90.9%</td></tr><tr><td>2024</td><td><b>+19.9%</b></td><td>+121.1%</td><td>+46.1%</td></tr><tr><td>2025</td><td><b>-3.6%</b></td><td>-6.4%</td><td>-11.0%</td></tr><tr><td>2026 (to date)</td><td><b>+27.5%</b></td><td>-46.2%</td><td>-47.2%</td></tr></table>
 <p class="note">The book is a trend-follower that holds a small average exposure. It will lag badly in a straight-up
 mania (2020–21) and earns its keep in falls and long chops, because it shorts. That is the trade-off.</p></div>
@@ -114,6 +126,8 @@ uptrend, selling rips in a downtrend) loses money on both coins in every period 
 funding-rate crowding filter was also tested and did not reliably help, so it is excluded too. Costs: at 3× the
 assumed fees and slippage the full-period Sharpe falls from 1.15 to
 0.94, so the edge does not depend on cheap execution.</p></div>
+
+<h2>Recent alerts</h2><div class="card"><p class="note">No alerts yet. Every entry, exit, flip and stop move is listed here and sent as a notification (see the README: GitHub issue, ntfy or Telegram).</p></div>
 
 <h2>Recent trades</h2><div class="card"><table><tr><th>closed</th><th>coin</th><th>strategy</th><th>side</th><th>entry</th><th>exit</th><th>move</th><th>result</th><th>exit by</th></tr><tr><td>2026-12-19</td><td>ETH</td><td>tsmom</td><td class='SHORT'>SHORT</td><td>2,441</td><td>1,516</td><td>+37.9%</td><td>+3.17R</td><td>signal</td></tr><tr><td>2026-12-09</td><td>BTC</td><td>breakout</td><td class='SHORT'>SHORT</td><td>52,481</td><td>48,760</td><td>+7.1%</td><td>+1.30R</td><td>stop</td></tr><tr><td>2026-12-03</td><td>ETH</td><td>breakout</td><td class='SHORT'>SHORT</td><td>1,521</td><td>1,602</td><td>-5.3%</td><td>-1.02R</td><td>stop</td></tr><tr><td>2026-11-23</td><td>ETH</td><td>breakout</td><td class='SHORT'>SHORT</td><td>2,126</td><td>1,763</td><td>+17.1%</td><td>+4.98R</td><td>stop</td></tr><tr><td>2026-11-23</td><td>BTC</td><td>breakout</td><td class='SHORT'>SHORT</td><td>73,165</td><td>62,332</td><td>+14.8%</td><td>+5.72R</td><td>stop</td></tr><tr><td>2026-11-04</td><td>BTC</td><td>breakout</td><td class='SHORT'>SHORT</td><td>77,947</td><td>78,869</td><td>-1.2%</td><td>-0.41R</td><td>stop</td></tr><tr><td>2026-10-28</td><td>ETH</td><td>breakout</td><td class='SHORT'>SHORT</td><td>2,304</td><td>2,371</td><td>-2.9%</td><td>-0.94R</td><td>stop</td></tr><tr><td>2026-10-23</td><td>BTC</td><td>tsmom</td><td class='LONG'>LONG</td><td>84,067</td><td>81,368</td><td>-3.2%</td><td>-0.44R</td><td>signal</td></tr><tr><td>2026-10-22</td><td>BTC</td><td>tsmom</td><td class='SHORT'>SHORT</td><td>82,968</td><td>84,067</td><td>-1.3%</td><td>-0.19R</td><td>signal</td></tr><tr><td>2026-10-17</td><td>BTC</td><td>tsmom</td><td class='LONG'>LONG</td><td>82,212</td><td>81,562</td><td>-0.8%</td><td>-0.11R</td><td>signal</td></tr><tr><td>2026-10-14</td><td>ETH</td><td>tsmom</td><td class='SHORT'>SHORT</td><td>2,445</td><td>2,497</td><td>-2.1%</td><td>-0.20R</td><td>signal</td></tr><tr><td>2026-10-12</td><td>ETH</td><td>tsmom</td><td class='SHORT'>SHORT</td><td>2,486</td><td>2,536</td><td>-2.0%</td><td>-0.20R</td><td>signal</td></tr></table></div>
 
@@ -130,7 +144,7 @@ the default). The exchange leverage setting only decides how much margin is post
 worse). Exchange risk, platform outages and your own discipline are not in the numbers. None of this is financial
 advice — it is a measured, tested system, and the measurements include its losing years.</p></div>
 
-<p class="note">Built 2026-12-19 11:06 UTC from Binance's public archive
+<p class="note">Built 2026-12-19 11:47 UTC from Binance's public archive
 (data.binance.vision). Source: <code>python -m dashboard.build</code>.</p>
 </main><div class="tip"></div><script>
 const tip=document.querySelector('.tip');
@@ -166,4 +180,6 @@ function calc(){
     tr.querySelector('.rk').textContent='$'+f(acct*risk);
   });}
 document.querySelectorAll('#acct,#risk').forEach(i=>i.addEventListener('input',calc));calc();
+{const b=document.getElementById('stale');const age=(Date.now()-Date.parse(b.dataset.asof))/36e5;
+ if(age>6){b.style.display='block';b.querySelector('span').textContent=Math.floor(age);}}
 </script></body></html>

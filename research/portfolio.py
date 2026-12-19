@@ -26,17 +26,18 @@ from strategies import book, library
 SLEEVES = [(s, f) for s in config.SYMBOLS for f in book.BOOK]
 
 
-def sleeve_cfg(risk_total, cost_mult=1.0):
+def sleeve_cfg(risk_total, cost_mult=1.0, delay=0):
     n = len(SLEEVES)
     return engine.Config(equity=10_000 / n, risk=risk_total * n,
                          max_leverage=book.SLEEVE_MAX_LEVERAGE,
-                         costs=engine.Costs().scaled(cost_mult))
+                         costs=engine.Costs().scaled(cost_mult), delay=delay)
 
 
-def run_book(risk_total=book.DEFAULT_RISK, cost_mult=1.0):
+def run_book(risk_total=book.DEFAULT_RISK, cost_mult=1.0, delay=0):
     results = {}
     for sym, fam in SLEEVES:
-        results[(sym, fam)] = common.run(sym, fam, book.BOOK[fam], cfg=sleeve_cfg(risk_total, cost_mult))
+        results[(sym, fam)] = common.run(sym, fam, book.BOOK[fam],
+                                         cfg=sleeve_cfg(risk_total, cost_mult, delay))
     equity = sum(r.equity for r in results.values())
     notional = sum(r.position * r.equity for r in results.values())
     leverage = notional / equity.replace(0, np.nan)
@@ -138,6 +139,17 @@ def main():
         sf, so = stats(e, l, t), stats(e, l, t, start=common.IS_END)
         out["cost_stress"].append({"mult": k, "full": sf, "oos": so})
         print(f"  {k:.0f}x costs: Sharpe {sf['sharpe']:.2f} CAGR {sf['cagr']:6.1%}  (OOS Sharpe {so['sharpe']:.2f})")
+
+    # execution delay: the backtest fills at the next open; a person (or a late
+    # scheduler) acts hours later. Stops on the exchange still fire on time.
+    print("\nEXECUTION DELAY (hours after the signal bar closes)")
+    out["delay_stress"] = []
+    for hours in (0, 1, 2, 4, 8, 12, 24):
+        e, l, t, _ = run_book(delay=hours)
+        sf, so = stats(e, l, t), stats(e, l, t, start=common.IS_END)
+        out["delay_stress"].append({"hours": hours, "full": sf, "oos": so})
+        print(f"  +{hours:>2}h: Sharpe {sf['sharpe']:.2f} CAGR {sf['cagr']:6.1%} maxDD {sf['max_dd']:6.1%}"
+              f"  (OOS Sharpe {so['sharpe']:.2f}, CAGR {so['cagr']:6.1%})")
 
     # yearly
     d = metrics.daily(equity)

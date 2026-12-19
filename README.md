@@ -78,6 +78,45 @@ In a straight-up mania it lags badly: +34% and +8% in 2020–21 while the coins 
 backtests cannot capture exchange failures, outages, worse-than-modelled gaps
 or a trader overriding the stops. Not financial advice.
 
+### Acting late is fine
+
+The backtest fills at the next open after a signal. Filling every entry and
+exit hours later instead (stops already on the exchange still fire on time):
+
+| act this late | Sharpe 2020– | CAGR 2020– | Sharpe 2024– |
+|---|---|---|---|
+| next open | 1.15 | 19.6% | 0.90 |
+| +4 hours | 1.17 | 19.1% | 0.99 |
+| +12 hours | 1.12 | 17.0% | 0.90 |
+| +24 hours | 0.98 | 14.0% | 0.78 |
+
+The edge is in multi-day trends, not in timing, so acting when you see the
+alert works. What must not lapse is the **stop order on the exchange**.
+
+## Alerts
+
+Every run compares the new signals with the last committed ones and, on an
+**entry, exit, flip, or a stop move of ≥0.5% of price**, sends one message like:
+
+```
+ENTER LONG — ETH · 4h Donchian breakout (120/20)
+  price ~1,570, stop-market at 1,490 (5.0% away)
+  size: notional = account × risk ÷ 5.0% (= 0.10x of account at the default risk)
+```
+
+Channels (the log and the GitHub issue need no setup):
+
+* **GitHub issue** — comments on an open issue labelled `signal-alerts`, which
+  the first alert creates and @-mentions the repository owner on, so GitHub
+  notifies you by email and in the GitHub mobile app.
+* **ntfy** (phone push, no account) — install the ntfy app, subscribe to a
+  long random topic name, and add it as a repository *variable* `NTFY_TOPIC`
+  (Settings → Secrets and variables → Actions → Variables). Anyone who knows
+  the topic name can read it, so make it unguessable.
+* **Telegram** — create a bot with @BotFather, message it once, then add the
+  *secrets* `TELEGRAM_BOT_TOKEN` and `TELEGRAM_CHAT_ID`.
+* `data/reports/events.jsonl` — the full alert history; the dashboard lists the latest.
+
 ## How the backtest stays honest
 
 `backtest/engine.py` is a bar-by-bar perp simulator on **hourly** bars:
@@ -111,6 +150,7 @@ python -m pipeline.update            # first run backfills 2020 → now (~5 min)
 python -m research.sweep             # 840 backtests: grid, out-of-sample, walk-forward (~40 s)
 python -m research.portfolio         # the book: stats, risk dial, costs, bootstrap
 python -m signals.live               # today's signals → data/reports/signals.{txt,json}
+python -m signals.alerts             # diff vs last committed signals, send alerts
 python -m dashboard.build            # → docs/index.html (opens from disk)
 pytest
 ```
@@ -118,8 +158,10 @@ pytest
 ## Running it automatically
 
 `.github/workflows/update.yml` runs every 4 hours, just after each 4h candle
-closes: update data → tests → backtest → signals → dashboard → deploy to GitHub
-Pages, committing `signals.txt` when it changes. One-time setup:
+closes: update data → tests → backtest → signals → alerts → dashboard → deploy
+to GitHub Pages, committing `signals.txt` and the alert log when they change.
+If a run fails, the dashboard shows a warning banner once its signals are more
+than 6 hours old, so a stale page can't pass for a current one. One-time setup:
 **Settings → Pages → Source: GitHub Actions**. The run fails loudly if the
 newest bar is more than 6 hours old.
 

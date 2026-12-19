@@ -117,3 +117,11 @@ def test_flip_closes_then_opens():
     r = engine.run(b, s, None, Config(costs=NO_COST))
     assert list(r.trades["side"]) == ["LONG", "SHORT"]
     assert r.trades.iloc[0]["exit_time"] == r.trades.iloc[1]["entry_time"] == b.index[3]
+
+
+def test_execution_delay_fills_later_but_stops_are_not_delayed():
+    b = bars_from([(100 + i, 101 + i, 99 + i, 100 + i) for i in range(6)])
+    s = signals(b.index, [1] * 6, stop_dist=50.0)
+    r = engine.run(b, s, None, Config(max_leverage=10, costs=NO_COST, delay=2))
+    assert r.trades.iloc[0]["entry_time"] == b.index[3]      # close 0 -> open 1 + 2h
+    assert r.trades.iloc[0]["entry_price"] == 103

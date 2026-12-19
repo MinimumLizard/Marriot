@@ -73,6 +73,10 @@ background:var(--plane);color:var(--ink);width:120px}
 .note{color:var(--ink-2);font-size:12.5px}
 details summary{cursor:pointer;color:var(--ink-2)}
 .warn{border-left:3px solid var(--warning);padding-left:10px}
+#stale{display:none;border:1.5px solid var(--warning);background:var(--surface);border-radius:10px;
+padding:10px 14px;margin:0 0 12px;font-weight:600}
+.ev{font:12.5px/1.45 ui-monospace,SFMono-Regular,Menlo,monospace;white-space:pre-wrap;margin:0;
+padding:8px 0;border-bottom:1px solid var(--border);color:var(--ink-2)}
 """
 
 JS = r"""
@@ -109,6 +113,8 @@ function calc(){
     tr.querySelector('.rk').textContent='$'+f(acct*risk);
   });}
 document.querySelectorAll('#acct,#risk').forEach(i=>i.addEventListener('input',calc));calc();
+{const b=document.getElementById('stale');const age=(Date.now()-Date.parse(b.dataset.asof))/36e5;
+ if(age>6){b.style.display='block';b.querySelector('span').textContent=Math.floor(age);}}
 """
 
 
@@ -374,6 +380,34 @@ def yearly_table(p):
     return "".join(out) + "</table>"
 
 
+def delay_table(p):
+    if "delay_stress" not in p:
+        return ""
+    out = ["<table><tr><th>act this late</th><th>Sharpe 2020–</th><th>CAGR 2020–</th><th>max DD 2020–</th>"
+           "<th>Sharpe 2024–</th><th>CAGR 2024–</th></tr>"]
+    for r in p["delay_stress"]:
+        hl = ' class="hl"' if r["hours"] == 0 else ""
+        label = "next open (as backtested)" if r["hours"] == 0 else f"+{r['hours']} hours"
+        out.append(f"<tr{hl}><td>{label}</td><td>{num(r['full']['sharpe'])}</td><td>{pct(r['full']['cagr'])}</td>"
+                   f"<td>{pct(r['full']['max_dd'])}</td><td>{num(r['oos']['sharpe'])}</td>"
+                   f"<td>{pct(r['oos']['cagr'])}</td></tr>")
+    return "".join(out) + "</table>"
+
+
+def alerts_log(limit=10):
+    path = config.REPORTS / "events.jsonl"
+    events = []
+    if path.exists():
+        events = [json.loads(line) for line in path.read_text().splitlines() if line.strip()]
+    if not events:
+        return ('<p class="note">No alerts yet. Every entry, exit, flip and stop move is listed here and sent '
+                'as a notification (see the README: GitHub issue, ntfy or Telegram).</p>')
+    from signals import alerts
+    rows = "".join(f'<pre class="ev">{esc(e["time"][:16].replace("T", " "))} UTC  {esc(alerts.describe(e))}</pre>'
+                   for e in events[::-1][:limit])
+    return rows
+
+
 def trades_table(sig):
     out = ["<table><tr><th>closed</th><th>coin</th><th>strategy</th><th>side</th><th>entry</th>"
            "<th>exit</th><th>move</th><th>result</th><th>exit by</th></tr>"]
@@ -432,6 +466,8 @@ def build():
 <p class="sub">Signals as of <b>{as_of:%a %d %b %Y, %H:%M} UTC</b> · Binance USD-M perps · three trend strategies × two coins,
 long and short · every number below is a backtest of these exact rules after fees, slippage and real funding.</p>
 
+<div id="stale" data-asof="{sig['as_of']}">⚠ These signals are <span></span> hours old: the scheduled
+update has not run or has failed. Check the repository's Actions tab before trading on them.</div>
 <div class="grid2">{coin_card('BTCUSDT', sig['coins']['BTCUSDT'])}{coin_card('ETHUSDT', sig['coins']['ETHUSDT'])}</div>
 {calculator(sig)}
 
@@ -461,6 +497,12 @@ losses (volatility drag) start eating the gains: on the unseen period, 2% risk m
 nearly doubling the drawdown. "Bad-year DD" is the 1-in-20 worst peak-to-trough drop over a 12-month stretch,
 from 2,000 bootstrapped years. Size for that number, not for the CAGR.</p></div>
 
+<h2>Acting late: what it costs</h2><div class="card">{delay_table(p)}
+<p class="note">The backtest fills at the open right after a signal. Here every entry and exit is instead
+filled hours later (stops already on the exchange still fire on time). The result barely moves: the edge
+comes from catching multi-day trends, not from split-second timing, so acting when you see the alert,
+even half a day late, is fine. Do keep the stop orders live on the exchange.</p></div>
+
 <h2>Year by year</h2><div class="card">{yearly_table(p)}
 <p class="note">The book is a trend-follower that holds a small average exposure. It will lag badly in a straight-up
 mania (2020–21) and earns its keep in falls and long chops, because it shorts. That is the trade-off.</p></div>
@@ -472,6 +514,8 @@ uptrend, selling rips in a downtrend) loses money on both coins in every period 
 funding-rate crowding filter was also tested and did not reliably help, so it is excluded too. Costs: at 3× the
 assumed fees and slippage the full-period Sharpe falls from {num(p['cost_stress'][1]['full']['sharpe'])} to
 {num(p['cost_stress'][3]['full']['sharpe'])}, so the edge does not depend on cheap execution.</p></div>
+
+<h2>Recent alerts</h2><div class="card">{alerts_log()}</div>
 
 <h2>Recent trades</h2><div class="card">{trades_table(sig)}</div>
 
