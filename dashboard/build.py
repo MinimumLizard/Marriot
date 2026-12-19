@@ -425,7 +425,9 @@ def build():
 
     page = f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Marriot — BTC/ETH swing book</title><style>{CSS}</style></head><body><main>
+<title>Marriot — BTC/ETH swing book</title>
+<meta name="claude:search" content="A trading dashboard for long and short leveraged swing trades on the Bitcoin and Ether perpetual futures. It shows the live signal for each coin with stops and flip levels, a position sizer, price charts with entries, a backtested track record against buy-and-hold, a leverage risk table and the evidence behind each strategy. Similar to a quant trading terminal or strategy tearsheet.">
+<style>{CSS}</style></head><body><main>
 <h1>Marriot — BTC/ETH leveraged swing book</h1>
 <p class="sub">Signals as of <b>{as_of:%a %d %b %Y, %H:%M} UTC</b> · Binance USD-M perps · three trend strategies × two coins,
 long and short · every number below is a backtest of these exact rules after fees, slippage and real funding.</p>
