@@ -1,24 +1,24 @@
 {
- "as_of": "2026-12-20T04:00:00+00:00",
+ "as_of": "2026-12-20T14:00:00+00:00",
  "risk": 0.005,
  "coins": {
   "BTCUSDT": {
-   "price": 46503.28,
-   "chg_24h": -0.009196775194934781,
-   "chg_7d": -0.03009861011462811,
-   "realized_vol_30d": 0.8611281362878341,
-   "funding_last": -4.114500000000003e-05,
-   "funding_3d_annualized": 0.060758812499999995,
+   "price": 47083.0,
+   "chg_24h": -0.004151922723052204,
+   "chg_7d": -0.01616701527685771,
+   "realized_vol_30d": 0.8608895900707907,
+   "funding_last": 9.999999999999999e-05,
+   "funding_3d_annualized": 0.058362283333333334,
    "funding_source": "estimate",
    "sleeves": {
     "trend": {
      "label": "4h EMA trend (40/60)",
      "trigger": {
-      "ema_fast": 46153.86379604751,
-      "ema_slow": 46692.216762302225,
-      "gap": -0.011529822389785616,
+      "ema_fast": 46185.15003217436,
+      "ema_slow": 46678.444314603454,
+      "gap": -0.01056792465285239,
       "raw": "SHORT",
-      "text": "stopped out of SHORT 10 Oct; waits for a fresh signal (no re-entry in the same trend). bearish: EMA40 46,154 < EMA60 46,692 (-1.2%); flips on the cross -- price holding above ~46,692 for a few days closes the gap"
+      "text": "stopped out of SHORT 10 Oct; waits for a fresh signal (no re-entry in the same trend). bearish: EMA40 46,185 < EMA60 46,678 (-1.1%); flips on the cross -- price holding above ~46,678 for a few days closes the gap"
      },
      "state": "FLAT",
      "waiting_rearm": true,
@@ -30,9 +30,9 @@
      "trigger": {
       "long_above": 61479.0,
       "short_below": 40797.1,
-      "exit_long_below": 43694.1,
+      "exit_long_below": 43780.0,
       "raw": null,
-      "exit_short_above": 47478.0,
+      "exit_short_above": 47470.6,
       "text": "4h close above 61,479 = LONG, below 40,797 = SHORT (20-day channel)"
      },
      "state": "FLAT",
@@ -57,46 +57,46 @@
      "state": "SHORT",
      "entry_time": "2026-10-23T00:00:00+00:00",
      "entry_price": 81368.32308,
-     "stop": 58894.8987991442,
-     "stop_dist_pct": 0.2664676297917953,
+     "stop": 58901.91022771563,
+     "stop_dist_pct": 0.25102287933469886,
      "initial_stop": 88012.80750507566,
-     "unrealized_r": 5.326037087974331,
-     "pnl_pct": 0.4284842277715526,
-     "join_leverage": 0.018764005233606627,
+     "unrealized_r": 5.239885770998473,
+     "pnl_pct": 0.4213595878864461,
+     "join_leverage": 0.019918503099206744,
      "stop_beyond_now": false
     }
    },
-   "net_leverage": -0.030172845615832902,
+   "net_leverage": -0.030617216473617457,
    "bias": "SHORT",
    "agreement": "1/3"
   },
   "ETHUSDT": {
-   "price": 1547.91,
-   "chg_24h": -0.006718515381357593,
-   "chg_7d": 0.052634800171369234,
-   "realized_vol_30d": 0.8069624525264084,
+   "price": 1564.19,
+   "chg_24h": 0.0011584889719529201,
+   "chg_7d": 0.056792308783687906,
+   "realized_vol_30d": 0.8066620589696961,
    "funding_last": 0.00010000000000000005,
-   "funding_3d_annualized": 0.08756532500000001,
+   "funding_3d_annualized": 0.09049673125000002,
    "funding_source": "estimate",
    "sleeves": {
     "trend": {
      "label": "4h EMA trend (40/60)",
      "trigger": {
-      "ema_fast": 1474.3896319207724,
-      "ema_slow": 1471.8157347466722,
-      "gap": 0.0017487903637225521,
+      "ema_fast": 1481.5874886066779,
+      "ema_slow": 1476.850009831196,
+      "gap": 0.00320782662013408,
       "raw": "LONG",
-      "text": "bullish: EMA40 1,474 > EMA60 1,472 (+0.2%); flips on the cross -- price holding below ~1,472 for a few days closes the gap"
+      "text": "bullish: EMA40 1,482 > EMA60 1,477 (+0.3%); flips on the cross -- price holding below ~1,477 for a few days closes the gap"
      },
      "state": "LONG",
      "entry_time": "2026-12-20T00:00:00+00:00",
      "entry_price": 1564.322802,
-     "stop": 1450.444197032774,
-     "stop_dist_pct": 0.0629660658353691,
-     "initial_stop": 1450.444197032774,
-     "unrealized_r": -0.15099380086319547,
-     "pnl_pct": -0.010491953437625434,
-     "join_leverage": 0.07940785141433143,
+     "stop": 1450.6617491881161,
+     "stop_dist_pct": 0.07257957844755684,
+     "initial_stop": 1449.6245406568696,
+     "unrealized_r": -0.007977134006091515,
+     "pnl_pct": -8.489424294655379e-05,
+     "join_leverage": 0.06888990135996455,
      "stop_beyond_now": false
     },
     "breakout": {
@@ -104,9 +104,9 @@
      "trigger": {
       "long_above": 1725.9,
       "short_below": 1242.66,
-      "exit_long_below": 1347.31,
+      "exit_long_below": 1392.62,
       "raw": null,
-      "exit_short_above": 1589.97,
+      "exit_short_above": 1589.99,
       "text": "4h close above 1,726 = LONG, below 1,243 = SHORT (20-day channel)"
      },
      "state": "FLAT",
@@ -134,7 +134,7 @@
      "last_exit_reason": "signal"
     }
    },
-   "net_leverage": 0.06827242269541248,
+   "net_leverage": 0.06820349340436713,
    "bias": "LONG",
    "agreement": "1/3"
   }
@@ -147,10 +147,10 @@
    "entry_time": "2026-10-16T00:00:00+00:00",
    "exit_time": "2026-12-19T00:00:00+00:00",
    "entry_price": 2440.5118,
-   "exit_price": 1516.083156,
-   "r": 3.1656119690741793,
+   "exit_price": 1515.3330059999998,
+   "r": 3.168154380034164,
    "reason": "signal",
-   "ret_pct": 0.3787847467076374
+   "ret_pct": 0.3790921207592606
   },
   {
    "symbol": "BTCUSDT",
@@ -285,6 +285,6 @@
    "ret_pct": -0.02021978237346289
   }
  ],
- "book_30d": -0.009447623443698427,
- "book_ytd": 0.2747042114623963
+ "book_30d": -0.009252336267142613,
+ "book_ytd": 0.2749555191088082
 }
