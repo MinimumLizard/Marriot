@@ -1,11 +1,11 @@
 {
- "as_of": "2026-12-20T14:00:00+00:00",
+ "as_of": "2026-12-20T19:00:00+00:00",
  "risk": 0.005,
  "coins": {
   "BTCUSDT": {
-   "price": 47083.0,
-   "chg_24h": -0.004151922723052204,
-   "chg_7d": -0.01616701527685771,
+   "price": 46871.27,
+   "chg_24h": 0.0004967127732240506,
+   "chg_7d": -0.022833227356592656,
    "realized_vol_30d": 0.8608895900707907,
    "funding_last": 9.999999999999999e-05,
    "funding_3d_annualized": 0.058362283333333334,
@@ -14,11 +14,11 @@
     "trend": {
      "label": "4h EMA trend (40/60)",
      "trigger": {
-      "ema_fast": 46185.15003217436,
-      "ema_slow": 46678.444314603454,
-      "gap": -0.01056792465285239,
+      "ema_fast": 46194.794908653654,
+      "ema_slow": 46668.753353468914,
+      "gap": -0.010155798275250705,
       "raw": "SHORT",
-      "text": "stopped out of SHORT 10 Oct; waits for a fresh signal (no re-entry in the same trend). bearish: EMA40 46,185 < EMA60 46,678 (-1.1%); flips on the cross -- price holding above ~46,678 for a few days closes the gap"
+      "text": "stopped out of SHORT 10 Oct; waits for a fresh signal (no re-entry in the same trend). bearish: EMA40 46,195 < EMA60 46,669 (-1.0%); flips on the cross -- price holding above ~46,669 for a few days closes the gap"
      },
      "state": "FLAT",
      "waiting_rearm": true,
@@ -58,22 +58,22 @@
      "entry_time": "2026-10-23T00:00:00+00:00",
      "entry_price": 81368.32308,
      "stop": 58901.91022771563,
-     "stop_dist_pct": 0.25102287933469886,
+     "stop_dist_pct": 0.25667408260359986,
      "initial_stop": 88012.80750507566,
-     "unrealized_r": 5.239885770998473,
-     "pnl_pct": 0.4213595878864461,
-     "join_leverage": 0.019918503099206744,
+     "unrealized_r": 5.271751298322301,
+     "pnl_pct": 0.4239617061553925,
+     "join_leverage": 0.019479956641052294,
      "stop_beyond_now": false
     }
    },
-   "net_leverage": -0.030617216473617457,
+   "net_leverage": -0.03045437380590309,
    "bias": "SHORT",
    "agreement": "1/3"
   },
   "ETHUSDT": {
-   "price": 1564.19,
-   "chg_24h": 0.0011584889719529201,
-   "chg_7d": 0.056792308783687906,
+   "price": 1552.84,
+   "chg_24h": 0.005497458477676798,
+   "chg_7d": 0.05134732566012179,
    "realized_vol_30d": 0.8066620589696961,
    "funding_last": 0.00010000000000000005,
    "funding_3d_annualized": 0.09049673125000002,
@@ -82,21 +82,21 @@
     "trend": {
      "label": "4h EMA trend (40/60)",
      "trigger": {
-      "ema_fast": 1481.5874886066779,
-      "ema_slow": 1476.850009831196,
-      "gap": 0.00320782662013408,
+      "ema_fast": 1484.1407818453763,
+      "ema_slow": 1478.7214849186978,
+      "gap": 0.0036648530382152877,
       "raw": "LONG",
-      "text": "bullish: EMA40 1,482 > EMA60 1,477 (+0.3%); flips on the cross -- price holding below ~1,477 for a few days closes the gap"
+      "text": "bullish: EMA40 1,484 > EMA60 1,479 (+0.4%); flips on the cross -- price holding below ~1,479 for a few days closes the gap"
      },
      "state": "LONG",
      "entry_time": "2026-12-20T00:00:00+00:00",
      "entry_price": 1564.322802,
      "stop": 1450.6617491881161,
-     "stop_dist_pct": 0.07257957844755684,
+     "stop_dist_pct": 0.06580088792913874,
      "initial_stop": 1449.6245406568696,
-     "unrealized_r": -0.007977134006091515,
-     "pnl_pct": -8.489424294655379e-05,
-     "join_leverage": 0.06888990135996455,
+     "unrealized_r": -0.10693242650216156,
+     "pnl_pct": -0.007340429983708652,
+     "join_leverage": 0.0759868165515414,
      "stop_beyond_now": false
     },
     "breakout": {
@@ -104,7 +104,7 @@
      "trigger": {
       "long_above": 1725.9,
       "short_below": 1242.66,
-      "exit_long_below": 1392.62,
+      "exit_long_below": 1400.66,
       "raw": null,
       "exit_short_above": 1589.99,
       "text": "4h close above 1,726 = LONG, below 1,243 = SHORT (20-day channel)"
@@ -134,7 +134,7 @@
      "last_exit_reason": "signal"
     }
    },
-   "net_leverage": 0.06820349340436713,
+   "net_leverage": 0.06791024912137712,
    "bias": "LONG",
    "agreement": "1/3"
   }
@@ -285,6 +285,6 @@
    "ret_pct": -0.02021978237346289
   }
  ],
- "book_30d": -0.009252336267142613,
- "book_ytd": 0.2749555191088082
+ "book_30d": -0.009493933606162686,
+ "book_ytd": 0.27464461667415097
 }
