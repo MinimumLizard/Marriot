@@ -1,14 +1,14 @@
-MARRIOT -- signals as of 2026-12-23 11:00 UTC (risk 0.50% of account per sleeve)
+MARRIOT -- signals as of 2026-12-23 18:00 UTC (risk 0.50% of account per sleeve)
 
-BTCUSDT  47,211.62  (+3.5% 24h, +8.0% 7d)  vol30d 88%  funding +0.39bp/8h (+4.3%/yr, estimate)
+BTCUSDT  46,948.54  (+4.2% 24h, +10.0% 7d)  vol30d 88%  funding +0.39bp/8h (+4.3%/yr, estimate)
   BOOK: FLAT (0/3 agree)  net exposure +0.00x of account
-   - 4h EMA trend (40/60)            FLAT    | stopped out of SHORT 10 Oct; waits for a fresh signal (no re-entry in the same trend). bearish: EMA40 46,077 < EMA60 46,371 (-0.6%); flips on the cross -- price holding above ~46,371 for a few days closes the gap
-   - 4h Donchian breakout (120/20)   FLAT    | 4h close above 56,446 = LONG, below 40,797 = SHORT (20-day channel)
+   - 4h EMA trend (40/60)            FLAT    | stopped out of SHORT 10 Oct; waits for a fresh signal (no re-entry in the same trend). bearish: EMA40 46,160 < EMA60 46,408 (-0.5%); flips on the cross -- price holding above ~46,408 for a few days closes the gap
+   - 4h Donchian breakout (120/20)   FLAT    | 4h close above 55,029 = LONG, below 40,797 = SHORT (20-day channel)
    - Daily momentum vote (7-56d)     FLAT    | 2/4 lookbacks up; reference closes 7d 44,281, 14d 47,306, 28d 59,801, 56d 80,868
 
-ETHUSDT  1,516.69  (+2.6% 24h, +10.9% 7d)  vol30d 76%  funding +0.41bp/8h (+4.5%/yr, estimate)
+ETHUSDT  1,514.32  (+3.6% 24h, +15.2% 7d)  vol30d 76%  funding +0.41bp/8h (+4.5%/yr, estimate)
   BOOK: FLAT (0/3 agree)  net exposure +0.00x of account
-   - 4h EMA trend (40/60)            FLAT    | stopped out of LONG 22 Dec; waits for a fresh signal (no re-entry in the same trend). bullish: EMA40 1,494 > EMA60 1,488 (+0.4%); flips on the cross -- price holding below ~1,488 for a few days closes the gap
+   - 4h EMA trend (40/60)            FLAT    | stopped out of LONG 22 Dec; waits for a fresh signal (no re-entry in the same trend). bullish: EMA40 1,495 > EMA60 1,490 (+0.4%); flips on the cross -- price holding below ~1,490 for a few days closes the gap
    - 4h Donchian breakout (120/20)   FLAT    | 4h close above 1,665 = LONG, below 1,243 = SHORT (20-day channel)
    - Daily momentum vote (7-56d)     FLAT    | 2/4 lookbacks up; reference closes 7d 1,381, 14d 1,429, 28d 1,679, 56d 2,349
 

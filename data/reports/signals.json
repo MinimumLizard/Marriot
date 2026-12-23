@@ -1,11 +1,11 @@
 {
- "as_of": "2026-12-23T11:00:00+00:00",
+ "as_of": "2026-12-23T18:00:00+00:00",
  "risk": 0.005,
  "coins": {
   "BTCUSDT": {
-   "price": 47211.62,
-   "chg_24h": 0.03549241776222001,
-   "chg_7d": 0.07991509198749247,
+   "price": 46948.54,
+   "chg_24h": 0.04229102469607238,
+   "chg_7d": 0.09998945664219816,
    "realized_vol_30d": 0.8790787045252019,
    "funding_last": 9.999999999999999e-05,
    "funding_3d_annualized": 0.04291457083333335,
@@ -14,11 +14,11 @@
     "trend": {
      "label": "4h EMA trend (40/60)",
      "trigger": {
-      "ema_fast": 46077.24284091906,
-      "ema_slow": 46371.06009995472,
-      "gap": -0.006336220444439267,
+      "ema_fast": 46160.175765043365,
+      "ema_slow": 46408.457325434654,
+      "gap": -0.005349920568361921,
       "raw": "SHORT",
-      "text": "stopped out of SHORT 10 Oct; waits for a fresh signal (no re-entry in the same trend). bearish: EMA40 46,077 < EMA60 46,371 (-0.6%); flips on the cross -- price holding above ~46,371 for a few days closes the gap"
+      "text": "stopped out of SHORT 10 Oct; waits for a fresh signal (no re-entry in the same trend). bearish: EMA40 46,160 < EMA60 46,408 (-0.5%); flips on the cross -- price holding above ~46,408 for a few days closes the gap"
      },
      "state": "FLAT",
      "waiting_rearm": true,
@@ -28,12 +28,12 @@
     "breakout": {
      "label": "4h Donchian breakout (120/20)",
      "trigger": {
-      "long_above": 56445.7,
+      "long_above": 55029.4,
       "short_below": 40797.1,
       "exit_long_below": 44413.9,
       "raw": null,
       "exit_short_above": 49580.0,
-      "text": "4h close above 56,446 = LONG, below 40,797 = SHORT (20-day channel)"
+      "text": "4h close above 55,029 = LONG, below 40,797 = SHORT (20-day channel)"
      },
      "state": "FLAT",
      "waiting_rearm": false,
@@ -65,9 +65,9 @@
    "agreement": "0/3"
   },
   "ETHUSDT": {
-   "price": 1516.69,
-   "chg_24h": 0.026073131955484774,
-   "chg_7d": 0.10943763349621105,
+   "price": 1514.32,
+   "chg_24h": 0.03599917903810623,
+   "chg_7d": 0.15162669019118735,
    "realized_vol_30d": 0.7647987770804299,
    "funding_last": 9.999999999999999e-05,
    "funding_3d_annualized": 0.044971802083333345,
@@ -76,11 +76,11 @@
     "trend": {
      "label": "4h EMA trend (40/60)",
      "trigger": {
-      "ema_fast": 1493.7401135755008,
-      "ema_slow": 1488.217519369729,
-      "gap": 0.00371087837220907,
+      "ema_fast": 1495.3021610638527,
+      "ema_slow": 1489.6372493754438,
+      "gap": 0.003802879990268737,
       "raw": "LONG",
-      "text": "stopped out of LONG 22 Dec; waits for a fresh signal (no re-entry in the same trend). bullish: EMA40 1,494 > EMA60 1,488 (+0.4%); flips on the cross -- price holding below ~1,488 for a few days closes the gap"
+      "text": "stopped out of LONG 22 Dec; waits for a fresh signal (no re-entry in the same trend). bullish: EMA40 1,495 > EMA60 1,490 (+0.4%); flips on the cross -- price holding below ~1,490 for a few days closes the gap"
      },
      "state": "FLAT",
      "waiting_rearm": true,
