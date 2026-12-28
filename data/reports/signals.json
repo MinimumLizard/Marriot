@@ -1,12 +1,12 @@
 {
- "as_of": "2026-12-27T20:00:00+00:00",
+ "as_of": "2026-12-28T06:00:00+00:00",
  "risk": 0.005,
  "coins": {
   "BTCUSDT": {
-   "price": 50198.7,
-   "chg_24h": 0.014561968705409711,
-   "chg_7d": 0.07141530797584772,
-   "realized_vol_30d": 0.8976999583635598,
+   "price": 48414.09,
+   "chg_24h": -0.01702448541284829,
+   "chg_7d": 0.05818290307985863,
+   "realized_vol_30d": 0.8978161575988706,
    "funding_last": 7.525499999999998e-05,
    "funding_3d_annualized": 0.07549720833333334,
    "funding_source": "estimate",
@@ -14,21 +14,21 @@
     "trend": {
      "label": "4h EMA trend (40/60)",
      "trigger": {
-      "ema_fast": 48407.76799087514,
-      "ema_slow": 48009.62239991134,
-      "gap": 0.008293037334210052,
+      "ema_fast": 48457.56549323087,
+      "ema_slow": 48069.23129645025,
+      "gap": 0.008078643787451156,
       "raw": "LONG",
-      "text": "bullish: EMA40 48,408 > EMA60 48,010 (+0.8%); flips on the cross -- price holding below ~48,010 for a few days closes the gap"
+      "text": "bullish: EMA40 48,458 > EMA60 48,069 (+0.8%); flips on the cross -- price holding below ~48,069 for a few days closes the gap"
      },
      "state": "LONG",
      "entry_time": "2026-12-25T00:00:00+00:00",
      "entry_price": 49195.23708,
      "stop": 47467.07314795686,
-     "stop_dist_pct": 0.05441628671744767,
+     "stop_dist_pct": 0.019560769438052846,
      "initial_stop": 45994.70187923103,
-     "unrealized_r": 0.30019547861293067,
-     "pnl_pct": 0.02039756243817248,
-     "join_leverage": 0.09188425564504447,
+     "unrealized_r": -0.2574018880934955,
+     "pnl_pct": -0.01587851032671561,
+     "join_leverage": 0.2556136667238239,
      "stop_beyond_now": false
     },
     "breakout": {
@@ -36,7 +36,7 @@
      "trigger": {
       "long_above": 51104.4,
       "short_below": 42488.8,
-      "exit_long_below": 48145.1,
+      "exit_long_below": 48175.2,
       "raw": null,
       "exit_short_above": 50669.7,
       "text": "4h close above 51,104 = LONG, below 42,489 = SHORT (20-day channel)"
@@ -50,15 +50,15 @@
      "label": "Daily momentum vote (7-56d)",
      "trigger": {
       "refs": {
-       "7": 47056.6,
-       "14": 47602.8,
-       "28": 59340.8,
-       "56": 77522.6
+       "7": 46418.3,
+       "14": 47575.1,
+       "28": 59983.7,
+       "56": 78313.0
       },
       "up_votes": 2.0,
       "of": 4,
       "raw": "FLAT",
-      "text": "2/4 lookbacks up; reference closes 7d 47,057, 14d 47,603, 28d 59,341, 56d 77,523"
+      "text": "2/4 lookbacks up; reference closes 7d 46,418, 14d 47,575, 28d 59,984, 56d 78,313"
      },
      "state": "FLAT",
      "waiting_rearm": false,
@@ -66,15 +66,15 @@
      "last_exit_reason": "signal"
     }
    },
-   "net_leverage": 0.07772239524351165,
+   "net_leverage": 0.07622296380312178,
    "bias": "LONG",
    "agreement": "1/3"
   },
   "ETHUSDT": {
-   "price": 1607.56,
-   "chg_24h": 0.0173593311942688,
-   "chg_7d": 0.03411985693332986,
-   "realized_vol_30d": 0.7717188341423582,
+   "price": 1557.19,
+   "chg_24h": -0.013625134604421385,
+   "chg_7d": 0.02894164755945261,
+   "realized_vol_30d": 0.7700627435372833,
    "funding_last": 8.083000000000005e-05,
    "funding_3d_annualized": 0.04961490625000003,
    "funding_source": "estimate",
@@ -82,11 +82,11 @@
     "trend": {
      "label": "4h EMA trend (40/60)",
      "trigger": {
-      "ema_fast": 1553.2882140020608,
-      "ema_slow": 1537.6363963317726,
-      "gap": 0.010179140990436819,
+      "ema_fast": 1555.0423994628995,
+      "ema_slow": 1539.838429355254,
+      "gap": 0.009873743775839827,
       "raw": "LONG",
-      "text": "stopped out of LONG 22 Dec; waits for a fresh signal (no re-entry in the same trend). bullish: EMA40 1,553 > EMA60 1,538 (+1.0%); flips on the cross -- price holding below ~1,538 for a few days closes the gap"
+      "text": "stopped out of LONG 22 Dec; waits for a fresh signal (no re-entry in the same trend). bullish: EMA40 1,555 > EMA60 1,540 (+1.0%); flips on the cross -- price holding below ~1,540 for a few days closes the gap"
      },
      "state": "FLAT",
      "waiting_rearm": true,
@@ -107,26 +107,26 @@
      "entry_time": "2026-12-25T12:00:00+00:00",
      "entry_price": 1609.491834,
      "stop": 1536.2401052053106,
-     "stop_dist_pct": 0.044365308165598416,
+     "stop_dist_pct": 0.013453653564876154,
      "initial_stop": 1536.2401052053106,
-     "unrealized_r": -0.044972678019598075,
-     "pnl_pct": -0.0012002757387087337,
-     "join_leverage": 0.11270067101386848,
+     "unrealized_r": -0.7326015002850422,
+     "pnl_pct": -0.03249586788521719,
+     "join_leverage": 0.3716462577164649,
      "stop_beyond_now": false
     },
     "tsmom": {
      "label": "Daily momentum vote (7-56d)",
      "trigger": {
       "refs": {
-       "7": 1563.16,
-       "14": 1457.51,
-       "28": 1646.66,
-       "56": 2254.54
+       "7": 1540.74,
+       "14": 1469.21,
+       "28": 1655.54,
+       "56": 2274.27
       },
       "up_votes": 2.0,
       "of": 4,
       "raw": "FLAT",
-      "text": "2/4 lookbacks up; reference closes 7d 1,563, 14d 1,458, 28d 1,647, 56d 2,255"
+      "text": "2/4 lookbacks up; reference closes 7d 1,541, 14d 1,469, 28d 1,656, 56d 2,274"
      },
      "state": "FLAT",
      "waiting_rearm": false,
@@ -134,7 +134,7 @@
      "last_exit_reason": "signal"
     }
    },
-   "net_leverage": 0.10987671178621221,
+   "net_leverage": 0.10867887334531656,
    "bias": "LONG",
    "agreement": "1/3"
   }
@@ -285,6 +285,6 @@
    "ret_pct": -0.01324131659615646
   }
  ],
- "book_30d": 0.008337116229187203,
- "book_ytd": 0.2696329570941547
+ "book_30d": 0.0008580152478891989,
+ "book_ytd": 0.2608509934339782
 }
