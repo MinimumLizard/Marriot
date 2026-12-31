@@ -1,20 +1,21 @@
-MARRIOT -- signals as of 2026-12-30 21:00 UTC (risk 0.50% of account per sleeve)
+MARRIOT -- signals as of 2026-12-31 06:00 UTC (risk 0.50% of account per sleeve)
 
-BTCUSDT  48,279.81  (+0.7% 24h, +2.3% 7d)  vol30d 90%  funding +0.26bp/8h (+2.8%/yr, estimate)
-  BOOK: LONG (1/3 agree)  net exposure +0.08x of account
-   - 4h EMA trend (40/60)            LONG   since 2026-12-25T00:00 @ 49,195.24  stop 47,467.95 (1.7% away)  P&L -1.9% (-0.3R)
-                                             | bullish: EMA40 48,438 > EMA60 48,213 (+0.5%); flips on the cross -- price holding below ~48,213 for a few days closes the gap
-   - 4h Donchian breakout (120/20)   FLAT    | 4h close above 50,670 = LONG, below 42,489 = SHORT (20-day channel)
-   - Daily momentum vote (7-56d)     FLAT    | 2/4 lookbacks up; reference closes 7d 48,020, 14d 44,281, 28d 59,668, 56d 77,442
+BTCUSDT  51,418.08  (+5.6% 24h, +7.7% 7d)  vol30d 91%  funding +0.26bp/8h (+2.8%/yr, estimate)
+  BOOK: LONG (2/3 agree)  net exposure +0.22x of account
+   - 4h EMA trend (40/60)            LONG   since 2026-12-25T00:00 @ 49,195.24  stop 48,081.87 (6.5% away)  P&L +4.5% (+0.7R)
+                                             | bullish: EMA40 48,641 > EMA60 48,366 (+0.6%); flips on the cross -- price holding below ~48,366 for a few days closes the gap
+   - 4h Donchian breakout (120/20)   LONG   since 2026-12-31T04:00 @ 51,138.34  stop 49,333.46 (4.1% away)  P&L +0.5% (+0.1R)
+                                             | 4h close above 51,692 = LONG, below 42,489 = SHORT (20-day channel)
+   - Daily momentum vote (7-56d)     FLAT    | 2/4 lookbacks up; reference closes 7d 47,040, 14d 44,020, 28d 58,900, 56d 80,466
 
-ETHUSDT  1,558.43  (+1.6% 24h, +2.4% 7d)  vol30d 77%  funding +0.50bp/8h (+5.5%/yr, estimate)
-  BOOK: SHORT (1/3 agree)  net exposure -0.03x of account
-   - 4h EMA trend (40/60)            FLAT    | stopped out of LONG 22 Dec; waits for a fresh signal (no re-entry in the same trend). bullish: EMA40 1,555 > EMA60 1,546 (+0.6%); flips on the cross -- price holding below ~1,546 for a few days closes the gap
-   - 4h Donchian breakout (120/20)   FLAT    | 4h close above 1,626 = LONG, below 1,304 = SHORT (20-day channel)
-   - Daily momentum vote (7-56d)     SHORT  since 2026-12-30T00:00 @ 1,537.45  stop 1,798.88 (15.4% away)  P&L -1.4% (-0.1R)
-                                             | 1/4 lookbacks up; reference closes 7d 1,546, 14d 1,381, 28d 1,663, 56d 2,274
+ETHUSDT  1,654.50  (+5.0% 24h, +7.2% 7d)  vol30d 79%  funding +0.50bp/8h (+5.5%/yr, estimate)
+  BOOK: FLAT (0/3 agree)  net exposure +0.00x of account
+   - 4h EMA trend (40/60)            FLAT    | stopped out of LONG 22 Dec; waits for a fresh signal (no re-entry in the same trend). bullish: EMA40 1,561 > EMA60 1,551 (+0.7%); flips on the cross -- price holding below ~1,551 for a few days closes the gap
+   - 4h Donchian breakout (120/20)   FLAT    | 4h close above 1,660 = LONG, below 1,304 = SHORT (20-day channel)
+   - Daily momentum vote (7-56d)     FLAT    | 2/4 lookbacks up; reference closes 7d 1,526, 14d 1,360, 28d 1,646, 56d 2,423
 
 Recent closed trades:
+  2026-12-31T00:00  ETHUSDT  tsmom     SHORT   1,537.45 ->   1,596.50  -0.23R  (signal)
   2026-12-28T06:00  ETHUSDT  breakout  LONG    1,609.49 ->   1,535.93  -1.04R  (stop)
   2026-12-25T00:00  BTCUSDT  tsmom     SHORT  47,030.19 ->  49,195.24  -0.25R  (signal)
   2026-12-23T00:00  BTCUSDT  tsmom     SHORT  81,368.32 ->  48,029.80  +5.10R  (signal)
@@ -22,6 +23,5 @@ Recent closed trades:
   2026-12-19T00:00  ETHUSDT  tsmom     SHORT   2,440.51 ->   1,515.33  +3.17R  (signal)
   2026-12-09T10:00  BTCUSDT  breakout  SHORT  52,480.70 ->  48,759.75  +1.30R  (stop)
   2026-12-03T15:00  ETHUSDT  breakout  SHORT   1,520.90 ->   1,602.12  -1.02R  (stop)
-  2026-11-23T13:00  ETHUSDT  breakout  SHORT   2,125.83 ->   1,763.10  +4.98R  (stop)
 
-Book: -0.1% last 30 days, +25.8% year to date (backtest of these exact rules, after fees, slippage and funding).
+Book: +0.5% last 30 days, +26.5% year to date (backtest of these exact rules, after fees, slippage and funding).
