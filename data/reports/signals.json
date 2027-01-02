@@ -1,12 +1,12 @@
 {
- "as_of": "2027-01-01T22:00:00+00:00",
+ "as_of": "2027-01-02T05:00:00+00:00",
  "risk": 0.005,
  "coins": {
   "BTCUSDT": {
-   "price": 47847.46,
-   "chg_24h": -0.031494593489517,
-   "chg_7d": -0.03910922604523759,
-   "realized_vol_30d": 0.9112421427724995,
+   "price": 46992.9,
+   "chg_24h": -0.04374023246727876,
+   "chg_7d": -0.04220049976153306,
+   "realized_vol_30d": 0.9189947289345313,
    "funding_last": 1.7707500000000006e-05,
    "funding_3d_annualized": 0.0794431625,
    "funding_source": "official",
@@ -14,11 +14,11 @@
     "trend": {
      "label": "4h EMA trend (40/60)",
      "trigger": {
-      "ema_fast": 49018.47256633754,
-      "ema_slow": 48722.39557357953,
-      "gap": 0.006076815174469008,
+      "ema_fast": 48858.24579024355,
+      "ema_slow": 48632.94012137338,
+      "gap": 0.004632779106257479,
       "raw": "LONG",
-      "text": "stopped out of LONG 01 Jan; waits for a fresh signal (no re-entry in the same trend). bullish: EMA40 49,018 > EMA60 48,722 (+0.6%); flips on the cross -- price holding below ~48,722 for a few days closes the gap"
+      "text": "stopped out of LONG 01 Jan; waits for a fresh signal (no re-entry in the same trend). bullish: EMA40 48,858 > EMA60 48,633 (+0.5%); flips on the cross -- price holding below ~48,633 for a few days closes the gap"
      },
      "state": "FLAT",
      "waiting_rearm": true,
@@ -30,7 +30,7 @@
      "trigger": {
       "long_above": 51740.0,
       "short_below": 42488.8,
-      "exit_long_below": 47666.0,
+      "exit_long_below": 46411.19,
       "raw": null,
       "exit_short_above": 51740.0,
       "text": "4h close above 51,740 = LONG, below 42,489 = SHORT (20-day channel)"
@@ -44,15 +44,15 @@
      "label": "Daily momentum vote (7-56d)",
      "trigger": {
       "refs": {
-       "7": 49185.3,
-       "14": 44820.2,
-       "28": 52825.0,
-       "56": 76050.1
+       "7": 49879.4,
+       "14": 45715.6,
+       "28": 45474.3,
+       "56": 75810.1
       },
       "up_votes": 2.0,
       "of": 4,
       "raw": "FLAT",
-      "text": "2/4 lookbacks up; reference closes 7d 49,185, 14d 44,820, 28d 52,825, 56d 76,050"
+      "text": "2/4 lookbacks up; reference closes 7d 49,879, 14d 45,716, 28d 45,474, 56d 75,810"
      },
      "state": "FLAT",
      "waiting_rearm": false,
@@ -65,10 +65,10 @@
    "agreement": "0/3"
   },
   "ETHUSDT": {
-   "price": 1572.05,
-   "chg_24h": -0.014753163406639569,
-   "chg_7d": -0.009345382133494784,
-   "realized_vol_30d": 0.7849978682512262,
+   "price": 1530.96,
+   "chg_24h": -0.03701700203168923,
+   "chg_7d": -0.01884809372136087,
+   "realized_vol_30d": 0.7912986319248488,
    "funding_last": 1.4922499999999957e-05,
    "funding_3d_annualized": 0.05837597083333333,
    "funding_source": "official",
@@ -76,11 +76,11 @@
     "trend": {
      "label": "4h EMA trend (40/60)",
      "trigger": {
-      "ema_fast": 1580.821792308592,
-      "ema_slow": 1567.808141427605,
-      "gap": 0.008300537889245119,
+      "ema_fast": 1577.631853718839,
+      "ema_slow": 1566.4874335687969,
+      "gap": 0.007114273572340624,
       "raw": "LONG",
-      "text": "stopped out of LONG 22 Dec; waits for a fresh signal (no re-entry in the same trend). bullish: EMA40 1,581 > EMA60 1,568 (+0.8%); flips on the cross -- price holding below ~1,568 for a few days closes the gap"
+      "text": "stopped out of LONG 22 Dec; waits for a fresh signal (no re-entry in the same trend). bullish: EMA40 1,578 > EMA60 1,566 (+0.7%); flips on the cross -- price holding below ~1,566 for a few days closes the gap"
      },
      "state": "FLAT",
      "waiting_rearm": true,
@@ -92,7 +92,7 @@
      "trigger": {
       "long_above": 1659.84,
       "short_below": 1303.73,
-      "exit_long_below": 1523.09,
+      "exit_long_below": 1525.45,
       "raw": null,
       "exit_short_above": 1659.84,
       "text": "4h close above 1,660 = LONG, below 1,304 = SHORT (20-day channel)"
@@ -106,15 +106,15 @@
      "label": "Daily momentum vote (7-56d)",
      "trigger": {
       "refs": {
-       "7": 1560.24,
-       "14": 1437.0,
-       "28": 1613.95,
-       "56": 2237.2
+       "7": 1588.46,
+       "14": 1515.04,
+       "28": 1413.94,
+       "56": 2237.55
       },
       "up_votes": 2.0,
       "of": 4,
       "raw": "FLAT",
-      "text": "2/4 lookbacks up; reference closes 7d 1,560, 14d 1,437, 28d 1,614, 56d 2,237"
+      "text": "2/4 lookbacks up; reference closes 7d 1,588, 14d 1,515, 28d 1,414, 56d 2,238"
      },
      "state": "FLAT",
      "waiting_rearm": false,
@@ -273,6 +273,6 @@
    "ret_pct": 0.14806165902209323
   }
  ],
- "book_30d": -0.009318442841314778,
+ "book_30d": -0.006423473263638235,
  "book_ytd": -0.0013546868748621765
 }
