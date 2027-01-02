@@ -1,19 +1,19 @@
-MARRIOT -- signals as of 2027-01-02 05:00 UTC (risk 0.50% of account per sleeve)
+MARRIOT -- signals as of 2027-01-02 15:00 UTC (risk 0.50% of account per sleeve)
 
-BTCUSDT  46,992.90  (-4.4% 24h, -4.2% 7d)  vol30d 92%  funding +0.73bp/8h (+7.9%/yr, official)
+BTCUSDT  46,686.82  (-4.6% 24h, -5.3% 7d)  vol30d 92%  funding +0.56bp/8h (+6.2%/yr, estimate)
   BOOK: FLAT (0/3 agree)  net exposure +0.00x of account
-   - 4h EMA trend (40/60)            FLAT    | stopped out of LONG 01 Jan; waits for a fresh signal (no re-entry in the same trend). bullish: EMA40 48,858 > EMA60 48,633 (+0.5%); flips on the cross -- price holding below ~48,633 for a few days closes the gap
+   - 4h EMA trend (40/60)            FLAT    | stopped out of LONG 01 Jan; waits for a fresh signal (no re-entry in the same trend). bullish: EMA40 48,674 > EMA60 48,522 (+0.3%); flips on the cross -- price holding below ~48,522 for a few days closes the gap
    - 4h Donchian breakout (120/20)   FLAT    | 4h close above 51,740 = LONG, below 42,489 = SHORT (20-day channel)
    - Daily momentum vote (7-56d)     FLAT    | 2/4 lookbacks up; reference closes 7d 49,879, 14d 45,716, 28d 45,474, 56d 75,810
 
-ETHUSDT  1,530.96  (-3.7% 24h, -1.9% 7d)  vol30d 79%  funding +0.53bp/8h (+5.8%/yr, official)
+ETHUSDT  1,505.94  (-6.3% 24h, -4.4% 7d)  vol30d 79%  funding +0.59bp/8h (+6.5%/yr, estimate)
   BOOK: FLAT (0/3 agree)  net exposure +0.00x of account
-   - 4h EMA trend (40/60)            FLAT    | stopped out of LONG 22 Dec; waits for a fresh signal (no re-entry in the same trend). bullish: EMA40 1,578 > EMA60 1,566 (+0.7%); flips on the cross -- price holding below ~1,566 for a few days closes the gap
+   - 4h EMA trend (40/60)            FLAT    | stopped out of LONG 22 Dec; waits for a fresh signal (no re-entry in the same trend). bullish: EMA40 1,573 > EMA60 1,564 (+0.6%); flips on the cross -- price holding below ~1,564 for a few days closes the gap
    - 4h Donchian breakout (120/20)   FLAT    | 4h close above 1,660 = LONG, below 1,304 = SHORT (20-day channel)
    - Daily momentum vote (7-56d)     FLAT    | 2/4 lookbacks up; reference closes 7d 1,588, 14d 1,515, 28d 1,414, 56d 2,238
 
 Recent closed trades:
-  2027-01-01T21:00  BTCUSDT  trend     LONG   49,195.24 ->  48,587.48  -0.22R  (stop)
+  2027-01-01T14:00  BTCUSDT  trend     LONG   49,195.24 ->  48,519.86  -0.25R  (stop)
   2026-12-31T16:00  BTCUSDT  breakout  LONG   51,121.22 ->  49,286.08  -1.04R  (stop)
   2026-12-31T00:00  ETHUSDT  tsmom     SHORT   1,536.87 ->   1,595.80  -0.23R  (signal)
   2026-12-28T06:00  ETHUSDT  breakout  LONG    1,609.49 ->   1,535.93  -1.03R  (stop)
@@ -22,4 +22,4 @@ Recent closed trades:
   2026-12-22T06:00  ETHUSDT  trend     LONG    1,563.47 ->   1,449.69  -1.01R  (stop)
   2026-12-19T00:00  ETHUSDT  tsmom     SHORT   2,440.51 ->   1,515.33  +3.17R  (signal)
 
-Book: -0.6% last 30 days, -0.1% year to date (backtest of these exact rules, after fees, slippage and funding).
+Book: -0.7% last 30 days, -0.1% year to date (backtest of these exact rules, after fees, slippage and funding).

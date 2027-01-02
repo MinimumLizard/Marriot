@@ -1,28 +1,28 @@
 {
- "as_of": "2027-01-02T05:00:00+00:00",
+ "as_of": "2027-01-02T15:00:00+00:00",
  "risk": 0.005,
  "coins": {
   "BTCUSDT": {
-   "price": 46992.9,
-   "chg_24h": -0.04374023246727876,
-   "chg_7d": -0.04220049976153306,
-   "realized_vol_30d": 0.9189947289345313,
-   "funding_last": 1.7707500000000006e-05,
-   "funding_3d_annualized": 0.0794431625,
-   "funding_source": "official",
+   "price": 46686.82,
+   "chg_24h": -0.045858326163328855,
+   "chg_7d": -0.05325340833737224,
+   "realized_vol_30d": 0.9192597971603825,
+   "funding_last": -1.561749999999995e-05,
+   "funding_3d_annualized": 0.06157017708333336,
+   "funding_source": "estimate",
    "sleeves": {
     "trend": {
      "label": "4h EMA trend (40/60)",
      "trigger": {
-      "ema_fast": 48858.24579024355,
-      "ema_slow": 48632.94012137338,
-      "gap": 0.004632779106257479,
+      "ema_fast": 48674.394080987055,
+      "ema_slow": 48522.47095324589,
+      "gap": 0.003130984979877738,
       "raw": "LONG",
-      "text": "stopped out of LONG 01 Jan; waits for a fresh signal (no re-entry in the same trend). bullish: EMA40 48,858 > EMA60 48,633 (+0.5%); flips on the cross -- price holding below ~48,633 for a few days closes the gap"
+      "text": "stopped out of LONG 01 Jan; waits for a fresh signal (no re-entry in the same trend). bullish: EMA40 48,674 > EMA60 48,522 (+0.3%); flips on the cross -- price holding below ~48,522 for a few days closes the gap"
      },
      "state": "FLAT",
      "waiting_rearm": true,
-     "last_exit": "2027-01-01T21:00:00+00:00",
+     "last_exit": "2027-01-01T14:00:00+00:00",
      "last_exit_reason": "stop"
     },
     "breakout": {
@@ -65,22 +65,22 @@
    "agreement": "0/3"
   },
   "ETHUSDT": {
-   "price": 1530.96,
-   "chg_24h": -0.03701700203168923,
-   "chg_7d": -0.01884809372136087,
-   "realized_vol_30d": 0.7912986319248488,
-   "funding_last": 1.4922499999999957e-05,
-   "funding_3d_annualized": 0.05837597083333333,
-   "funding_source": "official",
+   "price": 1505.94,
+   "chg_24h": -0.06272405895239985,
+   "chg_7d": -0.04433303718746029,
+   "realized_vol_30d": 0.791571520741285,
+   "funding_last": 8.357500000000023e-06,
+   "funding_3d_annualized": 0.06450249583333334,
+   "funding_source": "estimate",
    "sleeves": {
     "trend": {
      "label": "4h EMA trend (40/60)",
      "trigger": {
-      "ema_fast": 1577.631853718839,
-      "ema_slow": 1566.4874335687969,
-      "gap": 0.007114273572340624,
+      "ema_fast": 1572.67764070844,
+      "ema_slow": 1563.8360504895413,
+      "gap": 0.005653783346490249,
       "raw": "LONG",
-      "text": "stopped out of LONG 22 Dec; waits for a fresh signal (no re-entry in the same trend). bullish: EMA40 1,578 > EMA60 1,566 (+0.7%); flips on the cross -- price holding below ~1,566 for a few days closes the gap"
+      "text": "stopped out of LONG 22 Dec; waits for a fresh signal (no re-entry in the same trend). bullish: EMA40 1,573 > EMA60 1,564 (+0.6%); flips on the cross -- price holding below ~1,564 for a few days closes the gap"
      },
      "state": "FLAT",
      "waiting_rearm": true,
@@ -92,7 +92,7 @@
      "trigger": {
       "long_above": 1659.84,
       "short_below": 1303.73,
-      "exit_long_below": 1525.45,
+      "exit_long_below": 1513.61,
       "raw": null,
       "exit_short_above": 1659.84,
       "text": "4h close above 1,660 = LONG, below 1,304 = SHORT (20-day channel)"
@@ -133,12 +133,12 @@
    "strategy": "trend",
    "side": "LONG",
    "entry_time": "2026-12-25T00:00:00+00:00",
-   "exit_time": "2027-01-01T21:00:00+00:00",
+   "exit_time": "2027-01-01T14:00:00+00:00",
    "entry_price": 49195.23708,
-   "exit_price": 48587.478761400096,
-   "r": -0.22416514040568955,
+   "exit_price": 48519.86095794109,
+   "r": -0.24547241809920334,
    "reason": "stop",
-   "ret_pct": -0.01235400731195957
+   "ret_pct": -0.013728485970311066
   },
   {
    "symbol": "BTCUSDT",
@@ -273,6 +273,6 @@
    "ret_pct": 0.14806165902209323
   }
  ],
- "book_30d": -0.006423473263638235,
- "book_ytd": -0.0013546868748621765
+ "book_30d": -0.006538654680054656,
+ "book_ytd": -0.0014704558957359115
 }
